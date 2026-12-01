@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>برنامه تمرینی ۳ روزه</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M14 26h6v12h-6zM44 26h6v12h-6zM20 30h24v4H20zM9 29h5v6H9zM50 29h5v6h-5z' fill='%2310b981'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1c2842;
+      --surface-3: #243352;
+      --border: #2a3a5c;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --primary-soft: rgba(16, 185, 129, 0.14);
+      --accent: #38bdf8;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.16);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    body {
+      padding-bottom: 110px;
+    }
+
+    .app-container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 14px 24px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 6px 2px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .session-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .session-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .session-pill.running .dot {
+      background: var(--primary);
+      box-shadow: 0 0 8px var(--primary);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      position: sticky;
+      top: 8px;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 9px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .tab-btn span.sub {
+      font-size: 0.68rem;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #042f2e;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .tab-btn.active span.sub {
+      color: #064e3b;
+      opacity: 1;
+      font-weight: 700;
+    }
+
+    /* Progress Banner */
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .day-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .progress-stats {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .progress-stats strong {
+      color: var(--primary);
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .day-tip-box {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      font-size: 0.78rem;
+      color: #bae6fd;
+    }
+
+    /* Exercise Card */
+    .exercise-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s ease;
+    }
+
+    .exercise-card.all-done {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.06), var(--surface) 60%);
+    }
+
+    .ex-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .ex-title-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ex-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .ex-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .badge {
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .badge-new {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .badge-superset {
+      background: var(--purple-soft);
+      color: var(--purple);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+    }
+
+    .ex-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ex-target {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .ex-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .yt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.32);
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 9px;
+      transition: background 0.15s ease;
+    }
+
+    .yt-btn:hover {
+      background: rgba(239, 68, 68, 0.25);
+    }
+
+    .note-toggle-btn {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.76rem;
+      padding: 6px 9px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .note-toggle-btn.has-note {
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .ex-tip {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      background: var(--surface-2);
+      padding: 7px 10px;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      border-right: 3px solid var(--primary);
+    }
+
+    .ex-note-area {
+      display: none;
+      margin-bottom: 10px;
+    }
+
+    .ex-note-area.open {
+      display: block;
+    }
+
+    .ex-note-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      padding: 8px 10px;
+      border-radius: 9px;
+      outline: none;
+    }
+
+    .ex-note-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Sets Table */
+    .sets-header, .set-row {
+      display: grid;
+      grid-template-columns: 34px 1fr 78px 68px 42px;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .sets-header {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 0 4px 6px;
+      text-align: center;
+    }
+
+    .sets-header .col-prev {
+      text-align: right;
+      padding-right: 4px;
+    }
+
+    .set-row {
+      background: var(--surface-2);
+      padding: 6px 4px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+    }
+
+    .set-row.done {
+      background: var(--primary-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .set-num {
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .set-row.done .set-num {
+      color: var(--primary);
+    }
+
+    .prev-val {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      padding-right: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .num-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 7px 4px;
+      border-radius: 8px;
+      outline: none;
+      direction: ltr;
+    }
+
+    .num-input:focus {
+      border-color: var(--primary);
+      background: #0f192d;
+    }
+
+    .set-row.done .num-input {
+      background: rgba(11, 17, 32, 0.55);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .check-btn {
+      width: 38px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-3);
+      color: var(--text-muted);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      transition: all 0.15s ease;
+    }
+
+    .set-row.done .check-btn {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #022c22;
+      transform: scale(1.03);
+    }
+
+    .ex-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      background: transparent;
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .mini-btn.remove-set:hover {
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    /* Cardio Card */
+    .cardio-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .cardio-grid {
+      display: grid;
+      grid-template-columns: 1fr 100px;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .select-input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 9px 10px;
+      border-radius: 9px;
+      outline: none;
+    }
+
+    /* Action Buttons */
+    .workout-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #022c22;
+      border: none;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 800;
+      padding: 14px 18px;
+      border-radius: 13px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.28);
+      transition: transform 0.12s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 14px 14px;
+      border-radius: 13px;
+      cursor: pointer;
+    }
+
+    /* Floating Rest Timer */
+    .timer-bar {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 732px;
+      background: rgba(19, 28, 49, 0.95);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .timer-bar.alert {
+      border-color: var(--primary);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.45);
+    }
+
+    .timer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .timer-display-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer-clock {
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      min-width: 58px;
+      direction: ltr;
+      text-align: center;
+    }
+
+    .timer-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .t-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .t-btn.active {
+      background: var(--primary);
+      color: #022c22;
+      border-color: var(--primary);
+    }
+
+    .timer-presets {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.73rem;
+    }
+
+    .preset-group {
+      display: flex;
+      gap: 5px;
+    }
+
+    .auto-toggle {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .auto-toggle input {
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+    }
+
+    /* History View */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-lbl {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .backup-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .backup-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .history-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+
+    .history-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--surface-2);
+    }
+
+    .history-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+    }
+
+    .history-date {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .history-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .h-pill {
+      font-size: 0.72rem;
+      background: var(--surface-2);
+      color: #cbd5e1;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .history-ex-list {
+      font-size: 0.79rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .history-ex-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 0;
+      border-bottom: 1px dashed rgba(42, 58, 92, 0.6);
+    }
+
+    .history-ex-row:last-child {
+      border-bottom: none;
+    }
+
+    .history-sets-str {
+      color: var(--accent);
+      direction: ltr;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .del-btn {
+      background: var(--danger-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      font-family: inherit;
+      font-size: 0.74rem;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: #10b981;
+      color: #022c22;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      z-index: 100;
+      transition: transform 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 400px) {
+      .sets-header, .set-row {
+        grid-template-columns: 28px 1fr 68px 58px 38px;
+        gap: 4px;
+      }
+      .tab-btn {
+        font-size: 0.74rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast">ذخیره شد!</div>
+
+  <div class="app-container">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">🏋️</div>
+        <div>
+          <h1>برنامه تمرینی ۳ روزه</h1>
+          <p>بالاتنه / پایین‌تنه / فول‌بادی • نسخه آفلاین</p>
+        </div>
+      </div>
+      <button id="sessionTimerBtn" class="session-pill" title="شروع یا توقف تایمر کل جلسه">
+        <span class="dot"></span>
+        <span id="sessionClock">00:00</span>
+      </button>
+    </header>
+
+    <nav class="tabs" id="navTabs">
+      <button class="tab-btn active" data-tab="day1">
+        <span>روز اول</span>
+        <span class="sub">بالاتنه</span>
+      </button>
+      <button class="tab-btn" data-tab="day2">
+        <span>روز دوم</span>
+        <span class="sub">پایین‌تنه</span>
+      </button>
+      <button class="tab-btn" data-tab="day3">
+        <span>روز سوم</span>
+        <span class="sub">فول‌بادی</span>
+      </button>
+      <button class="tab-btn" data-tab="history">
+        <span>تاریخچه</span>
+        <span class="sub">آمار و بکاپ</span>
+      </button>
+    </nav>
+
+    <main id="mainContent"></main>
+  </div>
+
+  <!-- Floating Rest Timer -->
+  <div class="timer-bar" id="timerBar">
+    <div class="timer-top">
+      <div class="timer-display-wrap">
+        <span class="timer-clock" id="restClock">01:30</span>
+        <span class="timer-label" id="restStatus">تایمر استراحت</span>
+      </div>
+      <div class="timer-controls">
+        <button class="t-btn" id="minus15Btn">-15s</button>
+        <button class="t-btn" id="plus15Btn">+15s</button>
+        <button class="t-btn active" id="toggleRestBtn">شروع</button>
+        <button class="t-btn" id="resetRestBtn">ریست</button>
+      </div>
+    </div>
+    <div class="timer-presets">
+      <div class="preset-group">
+        <button class="t-btn preset-btn" data-sec="60">۶۰ث</button>
+        <button class="t-btn preset-btn" data-sec="90">۹۰ث</button>
+        <button class="t-btn preset-btn" data-sec="120">۲د</button>
+        <button class="t-btn preset-btn" data-sec="150">۲:۳۰</button>
+      </div>
+      <label class="auto-toggle">
+        <input type="checkbox" id="autoRestCheckbox" checked />
+        <span>شروع خودکار بعد تیک ست</span>
+      </label>
+    </div>
+  </div>
+
+  <script>
+    // ========================
+    // Program Definition
+    // ========================
+    const PROGRAM = {
+      day1: {
+        id: 'day1',
+        title: 'روز اول: بالاتنه (سنگین و اصلی)',
+        dayTip: 'تو اکثر ست‌ها ۱ تا ۲ تکرار ذخیره نگه دار تا سیستم عصبیت خسته نشه و انرژی درس خوندنت بمونه.',
+        hasCardio: false,
+        exercises: [
+          {
+            id: 'd1_db_bench',
+            name: 'پرس سینه دمبل (یا دستگاه)',
+            sets: 4,
+            reps: '۶ تا ۸',
+            isNew: false,
+            defaultRest: 120,
+            tip: 'آرنج‌ها زاویه ۴۵ درجه نسبت به بدن، نه کاملاً باز. شانه‌ها رو عقب و پایین قفل کن.',
+            yt: 'http://www.youtube.com/watch?v=1V3vpcaxRYQ'
+          },
+          {
+            id: 'd1_cable_row',
+            name: 'قایقی سیم‌کش',
+            sets: 4,
+            reps: '۶ تا ۸',
+            isNew: false,
+            defaultRest: 120,
+            tip: 'دسته رو بکش سمت ناف، شانه‌ها پایین بمونه و آخر حرکت کتف‌ها رو جمع کن.',
+            yt: 'http://www.youtube.com/watch?v=qD1WZ5pSuvk'
+          },
+          {
+            id: 'd1_db_ohp',
+            name: 'سرشانه دمبل نشسته',
+            sets: 3,
+            reps: '۸ تا ۱۰',
+            isNew: false,
+            defaultRest: 90,
+            tip: 'پشتی میز رو یه کم مایل (حدود ۷۰ درجه) بذار؛ آرنج‌ها کمی جلوتر از خط شونه.',
+            yt: 'http://www.youtube.com/watch?v=k6tzKisR3NY'
+          },
+          {
+            id: 'd1_lat_pulldown',
+            name: 'لت از جلو',
+            sets: 3,
+            reps: '۸ تا ۱۰',
+            isNew: false,
+            defaultRest: 90,
+            tip: 'پایین حرکت شونه رو بالا ننداز؛ میله رو تا بالای سینه بکش و بالا کامل کش بیاد.',
+            yt: 'http://www.youtube.com/watch?v=bNmvKpJSWKM'
+          },
+          {
+            id: 'd1_cable_lat_raise',
+            name: 'نشر جانب سیم‌کش (تک‌دست)',
+            sets: 3,
+            reps: '۱۲ تا ۱۵',
+            isNew: true,
+            defaultRest: 75,
+            tip: 'قرقره هم‌سطح مچ دست؛ بدون بالا انداختن کول، دست رو به بغل بالا بیار.',
+            yt: 'http://www.youtube.com/watch?v=JlT2xB92lY8'
+          },
+          {
+            id: 'd1_oh_tricep',
+            name: 'پشت بازو سیم‌کش بالای سر (طناب)',
+            sets: 3,
+            reps: '۱۰ تا ۱۲',
+            isNew: true,
+            defaultRest: 75,
+            tip: 'سر دراز پشت‌بازو رو کامل درگیر می‌کنه؛ بازوها ثابت بمونه و فقط ساعد حرکت کنه.',
+            yt: 'http://www.youtube.com/watch?v=9Ark9S11uXw'
+          },
+          {
+            id: 'd1_incline_curl',
+            name: 'جلوبازو دمبل میز شیبدار',
+            sets: 3,
+            reps: '۱۰ تا ۱۲',
+            isNew: true,
+            defaultRest: 75,
+            tip: 'میز روی ۴۵ درجه؛ آرنج رو عقب بدن ثابت نگه دار و موقع بالا آوردن جلو نیار.',
+            yt: 'http://www.youtube.com/watch?v=uCUaRFlA9vE'
+          }
+        ]
+      },
+      day2: {
+        id: 'day2',
+        title: 'روز دوم: پایین‌تنه (چهارسر، پشت پا و شکم)',
+        dayTip: 'آخر جلسه ۱۵ تا ۲۰ دقیقه دوچرخه سبک بزن؛ هم ریکاوری پا بهتر می‌شه هم تمرکز مغزت.',
+        hasCardio: true,
+        cardioDefault: 'دوچرخه سبک',
+        cardioPlaceholder: '۱۵ تا ۲۰ دقیقه',
+        exercises: [
+          {
+            id: 'd2_leg_press',
+            name: 'پرس پا دستگاه (سنگین)',
+            sets: 4,
+            reps: '۶ تا ۸',
+            isNew: false,
+            defaultRest: 150,
+            tip: 'کمر و باسن کامل چسبیده به تشک بمونه؛ بالا زانوها رو قفل نکن.',
+            yt: 'http://www.youtube.com/watch?v=nDh_BlnLCGc'
+          },
+          {
+            id: 'd2_rdl',
+            name: 'ددلیفت رومانیایی دمبل (RDL)',
+            sets: 4,
+            reps: '۸ تا ۱۰',
+            isNew: true,
+            defaultRest: 120,
+            tip: 'جایگزین عالی فیله + پشت‌پا؛ زانو کمی خم و ثابت، باسن رو بده عقب تا همسترینگ کش بیاد.',
+            yt: 'http://www.youtube.com/watch?v=hu3jRvTc_po'
+          },
+          {
+            id: 'd2_bulgarian',
+            name: 'لانگز بلغاری (هر پا)',
+            sets: 3,
+            reps: '۸ تا ۱۰',
+            isNew: true,
+            defaultRest: 90,
+            tip: 'روی پای عقب رو بذار رو میز (نه پنجه)؛ بالاتنه کمی جلو برای درگیری بیشتر باسن.',
+            yt: 'http://www.youtube.com/watch?v=or1frhkjBDc'
+          },
+          {
+            id: 'd2_leg_ext',
+            name: 'جلو پا دستگاه',
+            sets: 3,
+            reps: '۱۰ تا ۱۲',
+            isNew: false,
+            defaultRest: 75,
+            tip: 'بالای حرکت ۱ ثانیه مکث کن و آروم برگرد؛ دستگیره‌های بغل رو محکم بگیر.',
+            yt: 'http://www.youtube.com/watch?v=iQ92TuvBqRo'
+          },
+          {
+            id: 'd2_standing_calf',
+            name: 'ساق پا ایستاده',
+            sets: 4,
+            reps: '۱۲ تا ۱۵',
+            isNew: false,
+            defaultRest: 60,
+            tip: 'پایین حرکت ۱ تا ۲ ثانیه مکث کن تا کشش کامل بگیری و از حالت فنری نپر.',
+            yt: 'http://www.youtube.com/watch?v=_OewEscCsbo'
+          },
+          {
+            id: 'd2_cable_crunch',
+            name: 'کرانچ سیم‌کش',
+            sets: 3,
+            reps: '۱۲ تا ۱۵',
+            isNew: false,
+            defaultRest: 60,
+            tip: 'ستون فقرات رو گرد کن و شکم رو منقبض کن؛ باسن رو عقب نبر.',
+            yt: 'http://www.youtube.com/watch?v=dkGwcfo9zto'
+          }
+        ]
+      },
+      day3: {
+        id: 'day3',
+        title: 'روز سوم: فول‌بادی (تکمیل حجم هفته)',
+        dayTip: 'ترفند وقت: پشت‌بازو طناب و جلوبازو چکشی رو سوپرست بزن تا کل جلسه زیر ۶۰ دقیقه تموم شه.',
+        hasCardio: true,
+        cardioDefault: 'دوچرخه یا شنا',
+        cardioPlaceholder: '۱۵ تا ۲۵ دقیقه',
+        exercises: [
+          {
+            id: 'd3_incline_db',
+            name: 'پرس بالاسینه دمبل',
+            sets: 3,
+            reps: '۸ تا ۱۲',
+            isNew: false,
+            defaultRest: 120,
+            tip: 'شیب میز ۳۰ درجه بهترین زاویه برای بالاسینه‌ست؛ آرنج‌ها کمی جمع‌تر از خط شونه.',
+            yt: 'http://www.youtube.com/watch?v=8fXfwG4ftaQ'
+          },
+          {
+            id: 'd3_hack_squat',
+            name: 'هاک اسکوات دستگاه',
+            sets: 3,
+            reps: '۸ تا ۱۰',
+            isNew: false,
+            defaultRest: 120,
+            tip: 'کامل و کنترل‌شده بشین پایین؛ کمر کامل چسبیده به پد باشه.',
+            yt: 'http://www.youtube.com/watch?v=g9i05umL5vc'
+          },
+          {
+            id: 'd3_chest_row',
+            name: 'زیربغل دستگاه سینه‌روی‌پد',
+            sets: 3,
+            reps: '۱۰ تا ۱۲',
+            isNew: false,
+            defaultRest: 90,
+            tip: 'سینه رو از پد جدا نکن و آخر حرکت کتف‌ها رو به هم نزدیک کن.',
+            yt: 'http://www.youtube.com/watch?v=FTwvmczf7bE'
+          },
+          {
+            id: 'd3_seated_curl',
+            name: 'پشت پا نشسته',
+            sets: 3,
+            reps: '۱۰ تا ۱۲',
+            isNew: false,
+            defaultRest: 75,
+            tip: 'پد روی ران رو سفت ببند که باسن بلند نشه؛ تا انتها جمع کن.',
+            yt: 'http://www.youtube.com/watch?v=xdbEG3xGLI8'
+          },
+          {
+            id: 'd3_face_pull',
+            name: 'فیس‌پول (Face Pull)',
+            sets: 3,
+            reps: '۱۲ تا ۱۵',
+            isNew: false,
+            defaultRest: 60,
+            tip: 'وزنه سبک، آرنج بالا؛ طناب رو بکش سمت پیشونی و دست‌ها رو از هم باز کن.',
+            yt: 'http://www.youtube.com/watch?v=pB9qVPwWp1I'
+          },
+          {
+            id: 'd3_tricep_pushdown',
+            name: 'پشت بازو سیم‌کش طناب',
+            sets: 3,
+            reps: '۱۰ تا ۱۲',
+            isNew: true,
+            superset: true,
+            defaultRest: 60,
+            tip: 'آرنج‌ها کنار بدن ثابت؛ پایین حرکت دو سر طناب رو از هم باز کن.',
+            yt: 'http://www.youtube.com/watch?v=NvZKjiZ8NYc'
+          },
+          {
+            id: 'd3_hammer_curl',
+            name: 'جلوبازو چکشی دمبل',
+            sets: 3,
+            reps: '۱۰ تا ۱۲',
+            isNew: true,
+            superset: true,
+            defaultRest: 60,
+            tip: 'عالی برای ضخامت بازو و ساعد؛ بدون تاب دادن کمر و با کنترل پایین بیار.',
+            yt: 'http://www.youtube.com/watch?v=lmIo_gVE8T4'
+          },
+          {
+            id: 'd3_hanging_knee',
+            name: 'زیرشکم آویزان',
+            sets: 3,
+            reps: '۱۰ تا ۱۵',
+            isNew: false,
+            defaultRest: 60,
+            tip: 'زانوها رو تا جایی بیار بالا که لگن کمی بچرخه، نه فقط تاب دادن پاها.',
+            yt: 'http://www.youtube.com/watch?v=UqmbxvOgnX4'
+          }
+        ]
+      }
+    };
+
+    // ========================
+    // State & Persistence
+    // ========================
+    const STORAGE_KEY = 'gym_tracker_3day_v1';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            activeTab: parsed.activeTab || 'day1',
+            drafts: parsed.drafts || {},
+            notes: parsed.notes || {},
+            history: Array.isArray(parsed.history) ? parsed.history : [],
+            autoRest: parsed.autoRest !== undefined ? parsed.autoRest : true
+          };
+        }
+      } catch (e) {}
+      return { activeTab: 'day1', drafts: {}, notes: {}, history: [], autoRest: true };
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function ensureDraft(dayId) {
+      const day = PROGRAM[dayId];
+      if (!state.drafts[dayId]) {
+        const exercisesData = {};
+        day.exercises.forEach(ex => {
+          exercisesData[ex.id] = Array.from({ length: ex.sets }, () => ({
+            weight: '',
+            reps: '',
+            done: false
+          }));
+        });
+        state.drafts[dayId] = {
+          exercises: exercisesData,
+          cardioType: day.cardioDefault || 'دوچرخه سبک',
+          cardioMin: ''
+        };
+      } else {
+        // Ensure any exercise exists
+        day.exercises.forEach(ex => {
+          if (!state.drafts[dayId].exercises[ex.id]) {
+            state.drafts[dayId].exercises[ex.id] = Array.from({ length: ex.sets }, () => ({
+              weight: '',
+              reps: '',
+              done: false
+            }));
+          }
+        });
+      }
+      return state.drafts[dayId];
+    }
+
+    function getLastExerciseLog(dayId, exId) {
+      for (let i = 0; i < state.history.length; i++) {
+        const session = state.history[i];
+        if (session.dayId === dayId && session.exercises && session.exercises[exId]) {
+          const validSets = session.exercises[exId].filter(s => s.done || s.weight !== '' || s.reps !== '');
+          if (validSets.length > 0) return session.exercises[exId];
+        }
+      }
+      return null;
+    }
+
+    // ========================
+    // Toast Helper
+    // ========================
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.background = isError ? '#ef4444' : '#10b981';
+      el.style.color = isError ? '#fff' : '#022c22';
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    // ========================
+    // Session Workout Timer
+    // ========================
+    let sessionSeconds = 0;
+    let sessionInterval = null;
+
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startSessionTimer() {
+      if (sessionInterval) return;
+      document.getElementById('sessionTimerBtn').classList.add('running');
+      sessionInterval = setInterval(() => {
+        sessionSeconds++;
+        document.getElementById('sessionClock').textContent = formatClock(sessionSeconds);
+      }, 1000);
+    }
+
+    function toggleSessionTimer() {
+      if (sessionInterval) {
+        clearInterval(sessionInterval);
+        sessionInterval = null;
+        document.getElementById('sessionTimerBtn').classList.remove('running');
+      } else {
+        startSessionTimer();
+      }
+    }
+
+    document.getElementById('sessionTimerBtn').addEventListener('click', toggleSessionTimer);
+
+    // ========================
+    // Rest Timer + WebAudio Beep
+    // ========================
+    let restTotal = 90;
+    let restRemaining = 90;
+    let restInterval = null;
+
+    const restClockEl = document.getElementById('restClock');
+    const restStatusEl = document.getElementById('restStatus');
+    const toggleRestBtn = document.getElementById('toggleRestBtn');
+    const timerBarEl = document.getElementById('timerBar');
+    const autoRestCheckbox = document.getElementById('autoRestCheckbox');
+    autoRestCheckbox.checked = state.autoRest;
+
+    autoRestCheckbox.addEventListener('change', () => {
+      state.autoRest = autoRestCheckbox.checked;
+      saveState();
+    });
+
+    function playBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        [0, 0.22, 0.44].forEach(offset => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, ctx.currentTime + offset);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.16);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + offset);
+          osc.stop(ctx.currentTime + offset + 0.17);
+        });
+      } catch (e) {}
+      if (navigator.vibrate) {
+        navigator.vibrate([200, 100, 200]);
+      }
+    }
+
+    function updateRestUI() {
+      restClockEl.textContent = formatClock(Math.max(0, restRemaining));
+      if (restInterval) {
+        toggleRestBtn.textContent = 'توقف';
+        restStatusEl.textContent = 'در حال استراحت...';
+      } else {
+        toggleRestBtn.textContent = 'شروع';
+        restStatusEl.textContent = restRemaining === 0 ? 'استراحت تموم شد!' : 'تایمر استراحت';
+      }
+    }
+
+    function startRestTimer(seconds) {
+      if (typeof seconds === 'number') {
+        restTotal = seconds;
+        restRemaining = seconds;
+      }
+      if (restRemaining <= 0) restRemaining = restTotal;
+      clearInterval(restInterval);
+      timerBarEl.classList.remove('alert');
+      restInterval = setInterval(() => {
+        restRemaining--;
+        if (restRemaining <= 0) {
+          restRemaining = 0;
+          clearInterval(restInterval);
+          restInterval = null;
+          timerBarEl.classList.add('alert');
+          playBeep();
+          showToast('وقت ست بعدیه! 💪');
+        }
+        updateRestUI();
+      }, 1000);
+      updateRestUI();
+    }
+
+    toggleRestBtn.addEventListener('click', () => {
+      if (restInterval) {
+        clearInterval(restInterval);
+        restInterval = null;
+        updateRestUI();
+      } else {
+        startRestTimer();
+      }
+    });
+
+    document.getElementById('resetRestBtn').addEventListener('click', () => {
+      clearInterval(restInterval);
+      restInterval = null;
+      restRemaining = restTotal;
+      timerBarEl.classList.remove('alert');
+      updateRestUI();
+    });
+
+    document.getElementById('plus15Btn').addEventListener('click', () => {
+      restRemaining += 15;
+      restTotal = Math.max(restTotal, restRemaining);
+      timerBarEl.classList.remove('alert');
+      updateRestUI();
+    });
+
+    document.getElementById('minus15Btn').addEventListener('click', () => {
+      restRemaining = Math.max(5, restRemaining - 15);
+      updateRestUI();
+    });
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sec = parseInt(btn.dataset.sec, 10);
+        startRestTimer(sec);
+      });
+    });
+
+    // ========================
+    // Rendering
+    // ========================
+    function toFaNum(n) {
+      return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function renderWorkoutDay(dayId) {
+      const day = PROGRAM[dayId];
+      const draft = ensureDraft(dayId);
+      const main = document.getElementById('mainContent');
+
+      let totalSets = 0;
+      let doneSets = 0;
+      day.exercises.forEach(ex => {
+        const sets = draft.exercises[ex.id];
+        totalSets += sets.length;
+        doneSets += sets.filter(s => s.done).length;
+      });
+      const pct = totalSets ? Math.round((doneSets / totalSets) * 100) : 0;
+
+      let html = `
+        <section class="progress-card">
+          <div class="progress-top">
+            <div class="day-title">${day.title}</div>
+            <div class="progress-stats"><strong id="doneCount">${toFaNum(doneSets)}</strong> از ${toFaNum(totalSets)} ست (${toFaNum(pct)}٪)</div>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progressFill" style="width:${pct}%"></div>
+          </div>
+          <div class="day-tip-box">💡 ${day.dayTip}</div>
+        </section>
+      `;
+
+      day.exercises.forEach(ex => {
+        const sets = draft.exercises[ex.id];
+        const prevSets = getLastExerciseLog(dayId, ex.id);
+        const allDone = sets.length > 0 && sets.every(s => s.done);
+        const savedNote = state.notes[ex.id] || '';
+
+        html += `
+          <article class="exercise-card ${allDone ? 'all-done' : ''}" data-ex="${ex.id}">
+            <div class="ex-header">
+              <div class="ex-title-wrap">
+                <div class="ex-title-row">
+                  <h2 class="ex-name">${ex.name}</h2>
+                  ${ex.isNew ? '<span class="badge badge-new">جدید</span>' : ''}
+                  ${ex.superset ? '<span class="badge badge-superset">سوپرست</span>' : ''}
+                </div>
+                <div class="ex-meta">
+                  <span class="ex-target">هدف: ${toFaNum(ex.sets)} ست × ${ex.reps} تکرار</span>
+                  <span>• استراحت: ${toFaNum(ex.defaultRest)}ث</span>
+                </div>
+              </div>
+              <div class="ex-actions">
+                <button class="note-toggle-btn ${savedNote ? 'has-note' : ''}" data-action="toggle-note" data-ex="${ex.id}" title="یادداشت شخصی برای تنظیم دستگاه">📝</button>
+                <a class="yt-btn" href="${ex.yt}" target="_blank" rel="noopener noreferrer">▶ ویدیو</a>
+              </div>
+            </div>
+
+            <div class="ex-tip">${ex.tip}</div>
+
+            <div class="ex-note-area ${savedNote ? 'open' : ''}" id="note-box-${ex.id}">
+              <input type="text" class="ex-note-input" data-action="edit-note" data-ex="${ex.id}"
+                placeholder="یادداشت شخصی (مثلاً: صندلی روی شماره ۴، دمبل هر دست)..."
+                value="${savedNote.replace(/"/g, '&quot;')}" />
+            </div>
+
+            <div class="sets-header">
+              <div>ست</div>
+              <div class="col-prev">جلسه قبل</div>
+              <div>وزنه (kg)</div>
+              <div>تکرار</div>
+              <div>انجام</div>
+            </div>
+
+            <div class="sets-list">
+              ${sets.map((s, idx) => {
+                const prev = prevSets && prevSets[idx] && (prevSets[idx].weight || prevSets[idx].reps)
+                  ? `${prevSets[idx].weight || '—'} kg × ${prevSets[idx].reps || '—'}`
+                  : '—';
+                const weightPlaceholder = prevSets && prevSets[idx] && prevSets[idx].weight ? prevSets[idx].weight : 'kg';
+                const repsPlaceholder = prevSets && prevSets[idx] && prevSets[idx].reps ? prevSets[idx].reps : 'تکرار';
+                return `
+                  <div class="set-row ${s.done ? 'done' : ''}" data-ex="${ex.id}" data-idx="${idx}">
+                    <div class="set-num">${toFaNum(idx + 1)}</div>
+                    <div class="prev-val">${prev}</div>
+                    <input type="number" inputmode="decimal" step="0.5" min="0" class="num-input"
+                      data-field="weight" data-ex="${ex.id}" data-idx="${idx}"
+                      placeholder="${weightPlaceholder}" value="${s.weight}" />
+                    <input type="number" inputmode="numeric" min="0" class="num-input"
+                      data-field="reps" data-ex="${ex.id}" data-idx="${idx}"
+                      placeholder="${repsPlaceholder}" value="${s.reps}" />
+                    <button class="check-btn" data-action="toggle-set" data-ex="${ex.id}" data-idx="${idx}" data-rest="${ex.defaultRest}">✓</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="ex-footer">
+              <button class="mini-btn" data-action="add-set" data-ex="${ex.id}">+ افزودن ست</button>
+              ${sets.length > 1 ? `<button class="mini-btn remove-set" data-action="remove-set" data-ex="${ex.id}">− حذف آخرین ست</button>` : ''}
+            </div>
+          </article>
+        `;
+      });
+
+      if (day.hasCardio) {
+        html += `
+          <section class="cardio-card">
+            <div class="day-title">🚴 هوازی آخر جلسه</div>
+            <div class="cardio-grid">
+              <select class="select-input" id="cardioTypeSelect">
+                <option value="دوچرخه سبک" ${draft.cardioType === 'دوچرخه سبک' ? 'selected' : ''}>دوچرخه سبک</option>
+                <option value="شنا" ${draft.cardioType === 'شنا' ? 'selected' : ''}>شنا</option>
+                <option value="تردمیل (شیب)" ${draft.cardioType === 'تردمیل (شیب)' ? 'selected' : ''}>تردمیل (شیب)</option>
+                <option value="الپتیکال" ${draft.cardioType === 'الپتیکال' ? 'selected' : ''}>الپتیکال</option>
+              </select>
+              <input type="number" inputmode="numeric" min="0" class="num-input" id="cardioMinInput"
+                placeholder="دقیقه" value="${draft.cardioMin || ''}" />
+            </div>
+          </section>
+        `;
+      }
+
+      html += `
+        <div class="workout-actions">
+          <button class="btn-primary" id="finishWorkoutBtn">✅ ثبت و پایان تمرین امروز</button>
+          <button class="btn-secondary" id="clearDraftBtn">پاک کردن فرم</button>
+        </div>
+      `;
+
+      main.innerHTML = html;
+      attachWorkoutListeners(dayId);
+    }
+
+    function updateProgressBarOnly(dayId) {
+      const day = PROGRAM[dayId];
+      const draft = ensureDraft(dayId);
+      let totalSets = 0;
+      let doneSets = 0;
+      day.exercises.forEach(ex => {
+        const sets = draft.exercises[ex.id];
+        totalSets += sets.length;
+        doneSets += sets.filter(s => s.done).length;
+        const card = document.querySelector(`.exercise-card[data-ex="${ex.id}"]`);
+        if (card) {
+          card.classList.toggle('all-done', sets.length > 0 && sets.every(s => s.done));
+        }
+      });
+      const pct = totalSets ? Math.round((doneSets / totalSets) * 100) : 0;
+      const doneEl = document.getElementById('doneCount');
+      const fillEl = document.getElementById('progressFill');
+      if (doneEl) doneEl.parentElement.innerHTML = `<strong id="doneCount">${toFaNum(doneSets)}</strong> از ${toFaNum(totalSets)} ست (${toFaNum(pct)}٪)`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+    }
+
+    function attachWorkoutListeners(dayId) {
+      const main = document.getElementById('mainContent');
+      const draft = ensureDraft(dayId);
+
+      // Weight & Reps Inputs
+      main.querySelectorAll('.num-input[data-field]').forEach(input => {
+        input.addEventListener('input', e => {
+          const exId = e.target.dataset.ex;
+          const idx = parseInt(e.target.dataset.idx, 10);
+          const field = e.target.dataset.field;
+          draft.exercises[exId][idx][field] = e.target.value;
+          saveState();
+        });
+      });
+
+      // Personal Notes
+      main.querySelectorAll('[data-action="toggle-note"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const box = document.getElementById(`note-box-${btn.dataset.ex}`);
+          box.classList.toggle('open');
+          if (box.classList.contains('open')) {
+            box.querySelector('input').focus();
+          }
+        });
+      });
+
+      main.querySelectorAll('[data-action="edit-note"]').forEach(input => {
+        input.addEventListener('input', e => {
+          const exId = e.target.dataset.ex;
+          state.notes[exId] = e.target.value;
+          const toggleBtn = document.querySelector(`[data-action="toggle-note"][data-ex="${exId}"]`);
+          if (toggleBtn) toggleBtn.classList.toggle('has-note', e.target.value.trim().length > 0);
+          saveState();
+        });
+      });
+
+      // Check Set Done
+      main.querySelectorAll('[data-action="toggle-set"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const exId = btn.dataset.ex;
+          const idx = parseInt(btn.dataset.idx, 10);
+          const restSec = parseInt(btn.dataset.rest, 10) || 90;
+          const setObj = draft.exercises[exId][idx];
+
+          // Auto-fill from previous session placeholder if user taps check with empty inputs
+          const prevSets = getLastExerciseLog(dayId, exId);
+          if (!setObj.done && prevSets && prevSets[idx]) {
+            if (setObj.weight === '' && prevSets[idx].weight) {
+              setObj.weight = prevSets[idx].weight;
+              const wInput = main.querySelector(`input[data-field="weight"][data-ex="${exId}"][data-idx="${idx}"]`);
+              if (wInput) wInput.value = setObj.weight;
+            }
+            if (setObj.reps === '' && prevSets[idx].reps) {
+              setObj.reps = prevSets[idx].reps;
+              const rInput = main.querySelector(`input[data-field="reps"][data-ex="${exId}"][data-idx="${idx}"]`);
+              if (rInput) rInput.value = setObj.reps;
+            }
+          }
+
+          setObj.done = !setObj.done;
+          const row = btn.closest('.set-row');
+          row.classList.toggle('done', setObj.done);
+          saveState();
+          updateProgressBarOnly(dayId);
+
+          if (setObj.done) {
+            if (!sessionInterval && sessionSeconds === 0) startSessionTimer();
+            if (state.autoRest) startRestTimer(restSec);
+          }
+        });
+      });
+
+      // Add / Remove Set
+      main.querySelectorAll('[data-action="add-set"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const exId = btn.dataset.ex;
+          const arr = draft.exercises[exId];
+          const last = arr[arr.length - 1] || { weight: '', reps: '' };
+          arr.push({ weight: last.weight, reps: last.reps, done: false });
+          saveState();
+          renderWorkoutDay(dayId);
+        });
+      });
+
+      main.querySelectorAll('[data-action="remove-set"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const exId = btn.dataset.ex;
+          if (draft.exercises[exId].length > 1) {
+            draft.exercises[exId].pop();
+            saveState();
+            renderWorkoutDay(dayId);
+          }
+        });
+      });
+
+      // Cardio
+      const cardioSel = document.getElementById('cardioTypeSelect');
+      const cardioMin = document.getElementById('cardioMinInput');
+      if (cardioSel) {
+        cardioSel.addEventListener('change', e => {
+          draft.cardioType = e.target.value;
+          saveState();
+        });
+      }
+      if (cardioMin) {
+        cardioMin.addEventListener('input', e => {
+          draft.cardioMin = e.target.value;
+          saveState();
+        });
+      }
+
+      // Finish Workout
+      document.getElementById('finishWorkoutBtn').addEventListener('click', () => {
+        const day = PROGRAM[dayId];
+        let completedSets = 0;
+        let totalVolume = 0;
+        const snapshot = {};
+
+        day.exercises.forEach(ex => {
+          const sets = draft.exercises[ex.id].map(s => ({ ...s }));
+          snapshot[ex.id] = sets;
+          sets.forEach(s => {
+            if (s.done || (s.weight !== '' && s.reps !== '')) {
+              completedSets++;
+              const w = parseFloat(s.weight) || 0;
+              const r = parseInt(s.reps, 10) || 0;
+              totalVolume += w * r;
+            }
+          });
+        });
+
+        if (completedSets === 0) {
+          showToast('حداقل یه ست رو تیک بزن یا پر کن!', true);
+          return;
+        }
+
+        let persianDate = '';
+        try {
+          persianDate = new Intl.DateTimeFormat('fa-IR', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+          }).format(new Date());
+        } catch (e) {
+          persianDate = new Date().toLocaleDateString();
+        }
+
+        const record = {
+          id: Date.now(),
+          dayId,
+          dayTitle: day.title,
+          dateStr: persianDate,
+          timestamp: Date.now(),
+          durationSec: sessionSeconds,
+          completedSets,
+          totalVolume: Math.round(totalVolume),
+          cardio: day.hasCardio && draft.cardioMin ? `${draft.cardioMin} دقیقه ${draft.cardioType}` : null,
+          exercises: snapshot
+        };
+
+        state.history.unshift(record);
+
+        // Reset draft for next session
+        delete state.drafts[dayId];
+        saveState();
+
+        // Reset session timer
+        clearInterval(sessionInterval);
+        sessionInterval = null;
+        sessionSeconds = 0;
+        document.getElementById('sessionClock').textContent = '00:00';
+        document.getElementById('sessionTimerBtn').classList.remove('running');
+
+        showToast('دمت گرم! تمرین امروز ثبت شد 🔥');
+        switchTab('history');
+      });
+
+      // Clear draft
+      document.getElementById('clearDraftBtn').addEventListener('click', () => {
+        if (confirm('تیک‌ها و عددهای واردشده این صفحه پاک بشه؟ (تاریخچه قبلی دست نمی‌خوره)')) {
+          delete state.drafts[dayId];
+          saveState();
+          renderWorkoutDay(dayId);
+          showToast('فرم پاک شد');
+        }
+      });
+    }
+
+    function renderHistory() {
+      const main = document.getElementById('mainContent');
+      const totalSessions = state.history.length;
+      const totalSetsAll = state.history.reduce((acc, h) => acc + (h.completedSets || 0), 0);
+      const totalVolTon = (state.history.reduce((acc, h) => acc + (h.totalVolume || 0), 0) / 1000).toFixed(1);
+
+      let html = `
+        <section class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val">${toFaNum(totalSessions)}</div>
+            <div class="stat-lbl">جلسات ثبت‌شده</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">${toFaNum(totalSetsAll)}</div>
+            <div class="stat-lbl">کل ست‌ها</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">${toFaNum(totalVolTon)}</div>
+            <div class="stat-lbl">حجم کل (تُن)</div>
+          </div>
+        </section>
+
+        <section class="backup-card">
+          <div>
+            <div style="font-weight:800;font-size:0.88rem;">💾 بکاپ و انتقال اطلاعات</div>
+            <div style="font-size:0.74rem;color:var(--text-muted);">اطلاعات رو همین گوشی ذخیره می‌شه؛ هر وقت خواستی خروجی بگیر.</div>
+          </div>
+          <div class="backup-btns">
+            <button class="t-btn" id="exportBtn">دانلود بکاپ (JSON)</button>
+            <button class="t-btn" id="importBtn">بازیابی بکاپ</button>
+            <input type="file" id="importFileInput" accept=".json" style="display:none;" />
+          </div>
+        </section>
+      `;
+
+      if (state.history.length === 0) {
+        html += `
+          <div class="empty-state">
+            <div style="font-size:2rem;margin-bottom:8px;">📋</div>
+            <div style="font-weight:700;margin-bottom:4px;">هنوز تمرینی ثبت نکردی</div>
+            <div style="font-size:0.8rem;">اولین جلسه‌ت رو که بزنی و «ثبت و پایان تمرین» رو کلیک کنی، اینجا میاد و هفته بعد وزنه‌هاش رو به عنوان «جلسه قبل» نشونت می‌ده.</div>
+          </div>
+        `;
+      } else {
+        state.history.forEach(item => {
+          const dayDef = PROGRAM[item.dayId];
+          const durMin = item.durationSec ? Math.max(1, Math.round(item.durationSec / 60)) : null;
+
+          let exRows = '';
+          if (dayDef && item.exercises) {
+            dayDef.exercises.forEach(ex => {
+              const sets = item.exercises[ex.id] || [];
+              const logged = sets.filter(s => s.done || s.weight !== '' || s.reps !== '');
+              if (logged.length > 0) {
+                const str = logged.map(s => `${s.weight || '0'}×${s.reps || '0'}`).join(' | ');
+                exRows += `
+                  <div class="history-ex-row">
+                    <span>${ex.name}</span>
+                    <span class="history-sets-str">${str}</span>
+                  </div>
+                `;
+              }
+            });
+          }
+
+          html += `
+            <article class="history-item">
+              <div class="history-head">
+                <div>
+                  <div class="history-title">${item.dayTitle}</div>
+                  <div class="history-date">${item.dateStr}</div>
+                  <div class="history-badges">
+                    <span class="h-pill">${toFaNum(item.completedSets)} ست</span>
+                    <span class="h-pill">حجم: ${toFaNum(item.totalVolume)} کیلو</span>
+                    ${durMin ? `<span class="h-pill">⏱ ${toFaNum(durMin)} دقیقه</span>` : ''}
+                    ${item.cardio ? `<span class="h-pill">🚴 ${item.cardio}</span>` : ''}
+                  </div>
+                </div>
+                <button class="del-btn" data-del-id="${item.id}">حذف</button>
+              </div>
+              <div class="history-ex-list">${exRows}</div>
+            </article>
+          `;
+        });
+      }
+
+      main.innerHTML = html;
+
+      // Delete history item
+      main.querySelectorAll('[data-del-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = parseInt(btn.dataset.delId, 10);
+          if (confirm('این جلسه از تاریخچه حذف بشه؟')) {
+            state.history = state.history.filter(h => h.id !== id);
+            saveState();
+            renderHistory();
+            showToast('حذف شد');
+          }
+        });
+      });
+
+      // Export JSON
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `gym-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('فایل بکاپ دانلود شد');
+      });
+
+      // Import JSON
+      const fileInput = document.getElementById('importFileInput');
+      document.getElementById('importBtn').addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (!imported || !Array.isArray(imported.history)) throw new Error('invalid');
+            state = {
+              activeTab: 'history',
+              drafts: imported.drafts || {},
+              notes: imported.notes || {},
+              history: imported.history,
+              autoRest: imported.autoRest !== undefined ? imported.autoRest : true
+            };
+            saveState();
+            renderHistory();
+            showToast('بکاپ با موفقیت بازیابی شد!');
+          } catch (err) {
+            showToast('فایل بکاپ معتبر نیست!', true);
+          }
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.getElementById('timerBar').style.display = tabId === 'history' ? 'none' : 'flex';
+      if (tabId === 'history') {
+        renderHistory();
+      } else {
+        renderWorkoutDay(tabId);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Init
+    updateRestUI();
+    switchTab(state.activeTab || 'day1');
+  </script>
+</body>
+</html>
